@@ -84,8 +84,7 @@ fi
 for flavour in win32-x64 win32-arm64v8; do
   if [ $PLATFORM = "all" ] || [ $PLATFORM = $flavour ]; then
     echo "Building $flavour..."
-    docker build --pull -t vips-dev-win32 platforms/win32
-    docker run --rm -e "PLATFORM=${flavour}" -v $PWD:/packaging vips-dev-win32 sh -c "/packaging/build/win.sh"
+    PLATFORM=$flavour ./build/win.sh
   fi
 done
 

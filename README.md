@@ -27,8 +27,9 @@ the same shared libraries within multiple containers.
 
 ### Windows
 
-The output of libvips' [build-win64-mxe](https://github.com/libvips/build-win64-mxe)
-static "web" releases are [post-processed](build/win.sh) within a [container](platforms/win32/Dockerfile).
+The [Windows build script](build/win.sh) runs on Linux and uses the
+[build-win64-mxe](https://github.com/libvips/build-win64-mxe) repo
+to cross-compile the "web" group of dependencies into static binaries.
 
 ### macOS
 
