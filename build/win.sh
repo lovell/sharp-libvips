@@ -26,8 +26,9 @@ fi
 
 echo "Building libvips ${VERSION_VIPS} for ${MXE_TARGET}"
 cd build-win64-mxe
-git checkout master
-git pull
+git fetch
+git checkout -B promote-libjxl origin/promote-libjxl
+git pull --ff-only
 ./build.sh vips-web --target $MXE_TARGET-w64-mingw32.static --ref v${VERSION_VIPS}
 
 echo "Creating tarball"

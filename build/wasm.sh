@@ -32,7 +32,7 @@ popd
 
 # Build libvips and dependencies as static Wasm libraries via emscripten
 if [ ! -d "$DIR/build/target/lib" ]; then
-  docker run --rm -v "$PWD/${DIR}":/src "${TAG}" -c "./build.sh --disable-bindings --disable-modules --disable-jxl --enable-libvips-cpp"
+  docker run --rm -v "$PWD/${DIR}":/src "${TAG}" -c "./build.sh --disable-bindings --disable-modules --enable-libvips-cpp"
 else
   echo "Skipping build: found existing files in $DIR/build/target"
 fi
