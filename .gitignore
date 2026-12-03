@@ -2,6 +2,7 @@ libvips*
 sharp-libvips*
 *.log
 build/wasm-vips-*
+build-win64-mxe/
 deps/
 target/
 npm/*/*
