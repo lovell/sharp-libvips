@@ -17,7 +17,7 @@ extract() {
       PACKAGE="${1%??}" # package directory is named as npm/linux-ppc64
       ;;
     *)
-      PACKAGE="${1%v[68]}" # remove ARM version
+      PACKAGE="${1%v8}" # remove ARMv8 version
       ;;
   esac
   echo "$PLATFORM -> $PACKAGE"
@@ -75,7 +75,7 @@ PLATFORMS=$(ls platforms --ignore=win32*)
 for platform in $PLATFORMS; do
   extract "$platform"
 done
-for platform in arm64v8 ia32 x64; do
+for platform in arm64v8 x64; do
   extract "win32-$platform"
 done
 extract "dev-wasm32"

@@ -23,9 +23,6 @@ case ${PLATFORM} in
   *x64)
     ARCH=x64
     ;;
-  *ia32)
-    ARCH=x86
-    ;;
 esac
 
 FILENAME="vips-dev-${ARCH}-web-${VERSION_VIPS}-static.zip"
