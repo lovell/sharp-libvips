@@ -271,7 +271,7 @@ cd ${DEPS}/expat
 make install-strip dist_cmake_DATA= nodist_cmake_DATA=
 
 mkdir ${DEPS}/archive
-$CURL https://github.com/libarchive/libarchive/releases/download/v${VERSION_ARCHIVE}/libarchive-${VERSION_ARCHIVE}.tar.xz | tar xJC ${DEPS}/archive --strip-components=1
+$CURL https://github.com/libarchive/libarchive/archive/v${VERSION_ARCHIVE}.tar.gz | tar xzC ${DEPS}/archive --strip-components=1
 cd ${DEPS}/archive
 ./configure --host=${CHOST} --prefix=${TARGET} --enable-static --disable-shared --disable-dependency-tracking \
   --disable-bsdtar --disable-bsdcat --disable-bsdcpio --disable-bsdunzip --disable-posix-regex-lib --disable-xattr --disable-acl \
