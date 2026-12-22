@@ -162,7 +162,7 @@ mkdir ${DEPS}/xml2
 $CURL https://download.gnome.org/sources/libxml2/$(without_patch $VERSION_XML2)/libxml2-${VERSION_XML2}.tar.xz | tar xJC ${DEPS}/xml2 --strip-components=1
 cd ${DEPS}/xml2
 meson setup _build --default-library=static --buildtype=release --strip --prefix=${TARGET} ${MESON} \
-  -Dminimum=true
+  -Dminimum=true -Dthreads=enabled
 meson install -C _build --tag devel
 
 mkdir ${DEPS}/exif
