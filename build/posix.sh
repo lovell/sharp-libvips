@@ -67,7 +67,7 @@ if [ "$LINUX" = true ]; then
   if [ $PLATFORM == "linuxmusl-x64" ] || [ $PLATFORM = "linux-ppc64le" ]; then
     export LDFLAGS+=" -Wl,-z,pack-relative-relocs"
   fi
-  export LDFLAGS+=" -Wl,--gc-sections -Wl,-rpath=\$ORIGIN/"
+  export LDFLAGS+=" -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-rpath=\$ORIGIN/"
 fi
 
 if [ "$DARWIN" = true ]; then
