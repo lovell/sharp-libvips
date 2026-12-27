@@ -221,7 +221,7 @@ cd ${DEPS}/png
 make install-strip dist_man_MANS=
 
 mkdir ${DEPS}/imagequant
-$CURL https://github.com/lovell/libimagequant/archive/v${VERSION_IMAGEQUANT}.tar.gz | tar xzC ${DEPS}/imagequant --strip-components=1
+$CURL https://github.com/lovell/libimagequant/archive/${VERSION_IMAGEQUANT}.tar.gz | tar xzC ${DEPS}/imagequant --strip-components=1
 cd ${DEPS}/imagequant
 meson setup _build --default-library=static --buildtype=release --strip --prefix=${TARGET} ${MESON}
 meson install -C _build --tag devel
